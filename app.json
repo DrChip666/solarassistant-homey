@@ -1,6 +1,6 @@
 {
   "id": "org.solarassistant.homey",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "platforms": [
@@ -396,6 +396,95 @@
               }
             }
           ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Energy counters",
+            "da": "Energi-tællere"
+          },
+          "children": [
+            {
+              "id": "counter_events",
+              "type": "textarea",
+              "label": {
+                "en": "Latest counter events",
+                "da": "Seneste hændelser på tællere"
+              },
+              "hint": {
+                "en": "Shows when a wrong reading from SolarAssistant was ignored, and when a reset of the period counter was detected.",
+                "da": "Viser, hvornår en forkert aflæsning fra SolarAssistant blev ignoreret, og hvornår en nulstilling af periodetælleren blev registreret."
+              },
+              "value": ""
+            },
+            {
+              "id": "fix_counter",
+              "type": "dropdown",
+              "label": {
+                "en": "Counter to correct",
+                "da": "Tæller, der skal rettes"
+              },
+              "value": "meter_power.pv",
+              "values": [
+                {
+                  "id": "meter_power.pv",
+                  "label": {
+                    "en": "Solar production",
+                    "da": "Solproduktion"
+                  }
+                },
+                {
+                  "id": "meter_power.load",
+                  "label": {
+                    "en": "Consumption",
+                    "da": "Forbrug"
+                  }
+                },
+                {
+                  "id": "meter_power.grid_import",
+                  "label": {
+                    "en": "Grid import",
+                    "da": "Import fra nettet"
+                  }
+                },
+                {
+                  "id": "meter_power.grid_export",
+                  "label": {
+                    "en": "Grid export",
+                    "da": "Eksport til nettet"
+                  }
+                },
+                {
+                  "id": "meter_power.battery_in",
+                  "label": {
+                    "en": "Battery charged",
+                    "da": "Batteri opladet"
+                  }
+                },
+                {
+                  "id": "meter_power.battery_out",
+                  "label": {
+                    "en": "Battery discharged",
+                    "da": "Batteri afladet"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fix_value",
+              "type": "number",
+              "label": {
+                "en": "Set counter to (kWh)",
+                "da": "Sæt tæller til (kWh)"
+              },
+              "value": 0,
+              "min": 0,
+              "hint": {
+                "en": "Use this once if a counter has jumped because of wrong readings: enter the total in kWh that it should show and save. The value returns to 0 when it has been applied. 0 changes nothing.",
+                "da": "Brug denne én gang, hvis en tæller er sprunget på grund af forkerte aflæsninger: indtast den totale værdi i kWh, tælleren skal vise, og gem. Værdien går tilbage til 0, når den er anvendt. 0 ændrer ingenting."
+              }
+            }
+          ]
         }
       ]
     },
@@ -518,6 +607,60 @@
               "value": 5,
               "min": 5,
               "max": 300
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Energy counters",
+            "da": "Energi-tællere"
+          },
+          "children": [
+            {
+              "id": "counter_events",
+              "type": "textarea",
+              "label": {
+                "en": "Latest counter events",
+                "da": "Seneste hændelser på tællere"
+              },
+              "hint": {
+                "en": "Shows when a wrong reading from SolarAssistant was ignored, and when a reset of the period counter was detected.",
+                "da": "Viser, hvornår en forkert aflæsning fra SolarAssistant blev ignoreret, og hvornår en nulstilling af periodetælleren blev registreret."
+              },
+              "value": ""
+            },
+            {
+              "id": "fix_counter",
+              "type": "dropdown",
+              "label": {
+                "en": "Counter to correct",
+                "da": "Tæller, der skal rettes"
+              },
+              "value": "meter_power",
+              "values": [
+                {
+                  "id": "meter_power",
+                  "label": {
+                    "en": "Solar production",
+                    "da": "Solproduktion"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fix_value",
+              "type": "number",
+              "label": {
+                "en": "Set counter to (kWh)",
+                "da": "Sæt tæller til (kWh)"
+              },
+              "value": 0,
+              "min": 0,
+              "hint": {
+                "en": "Use this once if a counter has jumped because of wrong readings: enter the total in kWh that it should show and save. The value returns to 0 when it has been applied. 0 changes nothing.",
+                "da": "Brug denne én gang, hvis en tæller er sprunget på grund af forkerte aflæsninger: indtast den totale værdi i kWh, tælleren skal vise, og gem. Værdien går tilbage til 0, når den er anvendt. 0 ændrer ingenting."
+              }
             }
           ]
         }
@@ -665,6 +808,67 @@
               "max": 300
             }
           ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Energy counters",
+            "da": "Energi-tællere"
+          },
+          "children": [
+            {
+              "id": "counter_events",
+              "type": "textarea",
+              "label": {
+                "en": "Latest counter events",
+                "da": "Seneste hændelser på tællere"
+              },
+              "hint": {
+                "en": "Shows when a wrong reading from SolarAssistant was ignored, and when a reset of the period counter was detected.",
+                "da": "Viser, hvornår en forkert aflæsning fra SolarAssistant blev ignoreret, og hvornår en nulstilling af periodetælleren blev registreret."
+              },
+              "value": ""
+            },
+            {
+              "id": "fix_counter",
+              "type": "dropdown",
+              "label": {
+                "en": "Counter to correct",
+                "da": "Tæller, der skal rettes"
+              },
+              "value": "meter_power.charged",
+              "values": [
+                {
+                  "id": "meter_power.charged",
+                  "label": {
+                    "en": "Charged",
+                    "da": "Opladet"
+                  }
+                },
+                {
+                  "id": "meter_power.discharged",
+                  "label": {
+                    "en": "Discharged",
+                    "da": "Afladet"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fix_value",
+              "type": "number",
+              "label": {
+                "en": "Set counter to (kWh)",
+                "da": "Sæt tæller til (kWh)"
+              },
+              "value": 0,
+              "min": 0,
+              "hint": {
+                "en": "Use this once if a counter has jumped because of wrong readings: enter the total in kWh that it should show and save. The value returns to 0 when it has been applied. 0 changes nothing.",
+                "da": "Brug denne én gang, hvis en tæller er sprunget på grund af forkerte aflæsninger: indtast den totale værdi i kWh, tælleren skal vise, og gem. Værdien går tilbage til 0, når den er anvendt. 0 ændrer ingenting."
+              }
+            }
+          ]
         }
       ]
     },
@@ -807,6 +1011,67 @@
               "value": 5,
               "min": 5,
               "max": 300
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Energy counters",
+            "da": "Energi-tællere"
+          },
+          "children": [
+            {
+              "id": "counter_events",
+              "type": "textarea",
+              "label": {
+                "en": "Latest counter events",
+                "da": "Seneste hændelser på tællere"
+              },
+              "hint": {
+                "en": "Shows when a wrong reading from SolarAssistant was ignored, and when a reset of the period counter was detected.",
+                "da": "Viser, hvornår en forkert aflæsning fra SolarAssistant blev ignoreret, og hvornår en nulstilling af periodetælleren blev registreret."
+              },
+              "value": ""
+            },
+            {
+              "id": "fix_counter",
+              "type": "dropdown",
+              "label": {
+                "en": "Counter to correct",
+                "da": "Tæller, der skal rettes"
+              },
+              "value": "meter_power.imported",
+              "values": [
+                {
+                  "id": "meter_power.imported",
+                  "label": {
+                    "en": "Imported",
+                    "da": "Importeret"
+                  }
+                },
+                {
+                  "id": "meter_power.exported",
+                  "label": {
+                    "en": "Exported",
+                    "da": "Eksporteret"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fix_value",
+              "type": "number",
+              "label": {
+                "en": "Set counter to (kWh)",
+                "da": "Sæt tæller til (kWh)"
+              },
+              "value": 0,
+              "min": 0,
+              "hint": {
+                "en": "Use this once if a counter has jumped because of wrong readings: enter the total in kWh that it should show and save. The value returns to 0 when it has been applied. 0 changes nothing.",
+                "da": "Brug denne én gang, hvis en tæller er sprunget på grund af forkerte aflæsninger: indtast den totale værdi i kWh, tælleren skal vise, og gem. Værdien går tilbage til 0, når den er anvendt. 0 ændrer ingenting."
+              }
             }
           ]
         }
